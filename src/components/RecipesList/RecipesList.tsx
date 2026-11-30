@@ -2,21 +2,18 @@ import { useGetRecipesQuery } from "@/api/recipesApi";
 import { RecipeCard } from "../RecipeCard";
 import cls from "./RecipesList.module.css";
 import { Loader } from "../Loader";
+import { Recipe } from "@/types/recipes";
 
-export default function RecipesList() {
-  const { data, isLoading, isError } = useGetRecipesQuery({
-    limit: 6,
-    skip: 0,
-  });
+type RecipesListProps = {
+  recipes: Recipe[] | undefined;
+};
 
+export default function RecipesList({ recipes }: RecipesListProps) {
   return (
-    <>
-      {isLoading && <Loader />}
-      <ul className={cls.list}>
-        {data?.recipes.map((item) => (
-          <RecipeCard recipe={item} />
-        ))}
-      </ul>
-    </>
+    <ul className={cls.list}>
+      {recipes?.map((recipe) => (
+        <RecipeCard recipe={recipe} />
+      ))}
+    </ul>
   );
 }
