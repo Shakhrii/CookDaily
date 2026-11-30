@@ -5,9 +5,11 @@ import { useState } from "react";
 import { useGetRecipesQuery } from "@/api/recipesApi";
 import { Loader } from "@/components/Loader";
 import { getOffset, getTotalPages } from "@/utils/pagination";
+import { useSearchParams } from "react-router";
 
 export default function RecipesPage() {
-  const [currentPage, setCurrentPage] = useState(1);
+  const [searchParam, setSearchParams] = useSearchParams();
+  const [currentPage, setCurrentPage] = useState(Number(searchParam.get('page')) || 1);
   
   const { data, isLoading, isError } = useGetRecipesQuery({
     limit: 6,
@@ -15,7 +17,12 @@ export default function RecipesPage() {
   },);
 
   const handlePageChange = (page: number) => {
-    setCurrentPage(page);
+    setCurrentPage(page); 
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      next.set('page', String(page));
+      return next;
+    });
   }
 
   return (
