@@ -1,53 +1,80 @@
+import { getPageItems } from "@/utils/getPageItems";
 import cls from "./Pagination.module.css";
 
-export default function Pagination() {
+type PaginationProps = {
+  page: number;
+  totalPages: number;
+  onPageChange: (page: number) => void;
+};
+
+function ArrowIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M5 12h14M12 5l7 7-7 7" />
+    </svg>
+  );
+}
+
+export default function Pagination({
+  page,
+  totalPages,
+  onPageChange,
+}: PaginationProps) {
+
   return (
     <ul className={cls.pagination}>
       <li>
-        <button className={`${cls.left} ${cls.paginationItem}`}>
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M19 12H5M12 19l-7-7 7-7" />
-          </svg>
+        <button
+          type="button"
+          className={cls.paginationItem}
+          aria-label="Предыдущая страница"
+          disabled={page === 1}
+          onClick={() => onPageChange(page - 1)}
+        >
+          <ArrowIcon className={cls.flip} />
         </button>
       </li>
+
+      {getPageItems(page, totalPages).map((item) =>
+        typeof item === "number" ? (
+          <li key={item}>
+            <button
+              type="button"
+              className={`${cls.paginationItem} ${item === page ? cls.active : ""}`}
+              aria-current={item === page ? "page" : undefined}
+              aria-label={`Страница ${item}`}
+              onClick={() => onPageChange(item)}
+            >
+              {item}
+            </button>
+          </li>
+        ) : (
+          <li key={item} className={cls.empty} aria-hidden="true">
+            …
+          </li>
+        ),
+      )}
+
       <li>
-        <button className={cls.paginationItem}>1</button>
-      </li>
-      <li>
-        <button className={`${cls.paginationItem} ${cls.active}`}>2</button>
-      </li>
-      <li>
-        <button className={cls.paginationItem}>3</button>
-      </li>
-      <li>
-        <div className={cls.empty}>...</div>
-      </li>
-      <li>
-        <button className={cls.paginationItem}>9</button>
-      </li>
-      <li>
-        <button className={`${cls.right} ${cls.paginationItem}`}>
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M5 12h14M12 5l7 7-7 7" />
-          </svg>
+        <button
+          type="button"
+          className={cls.paginationItem}
+          aria-label="Следующая страница"
+          disabled={page === totalPages}
+          onClick={() => onPageChange(page + 1)}
+        >
+          <ArrowIcon />
         </button>
       </li>
     </ul>

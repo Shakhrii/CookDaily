@@ -35,8 +35,25 @@
   border: var(--color-accent-hover);
 }
 
+.flip {
+  transform: scaleX(-1);
+}
+
+.paginationItem:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.paginationItem:disabled:hover {
+  background-color: white;
+  border: 1px solid var(--color-text-light-grey);
+  color: #000;
+}
+
 .empty {
-  border: none;
-  background: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
 }
 
