@@ -1,0 +1,14 @@
+.searchField {
+  width: 200px;
+  height: 40px;
+  padding: 10px 14px;
+  background: #fff;
+  padding-left: 36px;
+  background-image: url("@/assets/images/lens.svg");
+  background-repeat: no-repeat;
+  background-position: 10px center;
+  background-size: 20px 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  color: var(--color-text);
+}

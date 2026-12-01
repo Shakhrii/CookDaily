@@ -18,3 +18,7 @@
 .pagination {
   align-self: end;
 }
+
+.search {
+  align-self: flex-end;
+}

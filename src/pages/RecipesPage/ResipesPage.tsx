@@ -6,6 +6,7 @@ import { useGetRecipesQuery } from "@/api/recipesApi";
 import { Loader } from "@/components/Loader";
 import { getOffset, getTotalPages } from "@/utils/pagination";
 import { useSearchParams } from "react-router";
+import { Search } from "@/components/Search";
 
 export default function RecipesPage() {
   const [searchParam, setSearchParams] = useSearchParams();
@@ -14,6 +15,7 @@ export default function RecipesPage() {
   const { data, isLoading, isError } = useGetRecipesQuery({
     limit: 6,
     skip: getOffset(currentPage),
+    q: searchParam.get('q') || '',
   },);
 
   const handlePageChange = (page: number) => {
@@ -25,9 +27,28 @@ export default function RecipesPage() {
     });
   }
 
+  const handleSearch = (text: string) => {
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (text) 
+          next.set('q', text);
+        else 
+          next.delete('q');
+
+        next.set('page', '1');
+        return next;
+      },
+      { replace: true },
+    );
+  }
+
   return (
     <div className={cls.wrapper}>
       <div className={cls.section}>
+        <div className={cls.search}>
+          <Search value={searchParam.get('q') || ''} handleSearch={ handleSearch } />
+        </div>
         {isLoading && <Loader/>}
         <RecipesList recipes={data?.recipes} />
         <div className={cls.pagination}>
