@@ -7,6 +7,7 @@
 .section {
   width: 100%;
   max-width: 1440px;
+  min-height: 90vh; 
   display: flex;
   flex-direction: column;
   border-radius: 30px;
@@ -16,6 +17,7 @@
 }
 
 .pagination {
+  margin-top: auto;
   align-self: end;
 }
 

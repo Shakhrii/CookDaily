@@ -1,4 +1,4 @@
-const LIMIT = 6;
+export const LIMIT = 6;
 
 export function getOffset(page: number) {
   return (page - 1) * LIMIT;

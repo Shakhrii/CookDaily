@@ -1,0 +1,35 @@
+.empty {
+  width: 100%;
+  height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 20px;
+  border: 2px solid var(--color-border);
+  border-radius: 20px;
+}
+
+.imgWrapper {
+  background-color:#f5dfdb;
+  border-radius: 100%;
+  padding: 20px;
+}
+
+.imgWrapper img {
+  width: 50px;
+  height: 50px;
+}
+
+.empty p:nth-of-type(1){
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.empty p:nth-of-type(2) {
+  color: var(--color-text-grey);
+}
+
+.btnWrapper {
+  padding: 10px;
+}
