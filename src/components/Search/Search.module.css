@@ -1,14 +1,53 @@
-.searchField {
+.search {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.inputSearch {
   width: 200px;
   height: 40px;
   padding: 10px 14px;
   background: #fff;
-  padding-left: 36px;
-  background-image: url("@/assets/images/lens.svg");
-  background-repeat: no-repeat;
-  background-position: 10px center;
-  background-size: 20px 20px;
   border: 1px solid var(--color-border);
   border-radius: 12px;
   color: var(--color-text);
+  border-bottom-right-radius: 0px;
+  border-top-right-radius: 0px;
+}
+
+.inputSearch::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+.btnSearch {
+  width: 60px;
+  height: 40px;
+  padding: 10px 10px;
+  background-image: url("@/assets/images/lens.svg");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 20px 20px;
+  border: 1px solid var(--color-border);
+  border-bottom-right-radius: 50px;
+  border-top-right-radius: 50px;
+}
+
+.btnSearch:hover {
+  background-color: rgb(230, 230, 230);
+  border: 1px solid rgb(230, 230, 230);
+}
+
+.btnClear {
+  width: 12px;
+  height: 12px;
+  background-image: url("@/assets/images/cross.svg");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-color: transparent;
+  border: none;
+  position: absolute;
+  left: 170px;
 }

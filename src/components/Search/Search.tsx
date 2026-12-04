@@ -1,22 +1,32 @@
-import { useEffect, useState } from 'react';
-import cls from './Search.module.css';
+import { SyntheticEvent, useState } from "react";
+import cls from "./Search.module.css";
 
 type SearchProps = {
-  value: String;
-  handleSearch: (value: String) => void;
-}
+  value: string;
+  handleSearch: (value: string) => void;
+};
 
 export default function Search({ value, handleSearch }: SearchProps) {
   const [text, setText] = useState(value);
-  
-  useEffect(() => {
-    const id = setTimeout(() => {
-      const next = text.trim();
-      if (next !== value) handleSearch(next);
-    }, 1000);
-    return () => clearTimeout(id);
-  }, [text, handleSearch]);
 
+  const handleSubmit = (e: SyntheticEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    handleSearch(text.trim());
+  };
 
-  return <input type="" placeholder="поиск по названию" className={cls.searchField} onChange={(e) => setText(e.target.value)}></input>
+  return (
+    <form className={cls.search} onSubmit={handleSubmit}>
+      <input
+        type="search"
+        placeholder="поиск по названию"
+        value={text}
+        className={cls.inputSearch}
+        onChange={(e) => setText(e.target.value)}
+      />
+      { text && <button className={cls.btnClear} onClick={() => {
+        setText('');
+      }} /> }
+      <button className={cls.btnSearch} />
+    </form>
+  );
 }

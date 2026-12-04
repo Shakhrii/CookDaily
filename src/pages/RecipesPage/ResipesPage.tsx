@@ -1,7 +1,7 @@
 import { RecipesList } from "@/components/RecipesList";
 import cls from "./RecipesPage.module.css";
 import { Pagination } from "@/components/Pagination";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useGetRecipesQuery } from "@/api/recipesApi";
 import { Loader } from "@/components/Loader";
 import { getOffset, getTotalPages } from "@/utils/pagination";
@@ -10,50 +10,62 @@ import { Search } from "@/components/Search";
 
 export default function RecipesPage() {
   const [searchParam, setSearchParams] = useSearchParams();
-  const [currentPage, setCurrentPage] = useState(Number(searchParam.get('page')) || 1);
-  
-  const { data, isLoading, isError } = useGetRecipesQuery({
+  const [currentPage, setCurrentPage] = useState(
+    Number(searchParam.get("page")) || 1,
+  );
+
+  const { data, isLoading, isFetching, isError } = useGetRecipesQuery({
     limit: 6,
     skip: getOffset(currentPage),
-    q: searchParam.get('q') || '',
-  },);
+    q: searchParam.get("q") || "",
+  });
 
   const handlePageChange = (page: number) => {
-    setCurrentPage(page); 
+    setCurrentPage(page);
     setSearchParams((prev) => {
       const next = new URLSearchParams(prev);
-      next.set('page', String(page));
+      next.set("page", String(page));
       return next;
     });
-  }
+  };
 
   const handleSearch = (text: string) => {
     setSearchParams(
       (prev) => {
         const next = new URLSearchParams(prev);
-        if (text) 
-          next.set('q', text);
-        else 
-          next.delete('q');
-
-        next.set('page', '1');
+        next.set("page", "1");
+        if (text) next.set("q", text);
+        else next.delete("q");
+        
         return next;
       },
       { replace: true },
     );
-  }
+  };
 
   return (
     <div className={cls.wrapper}>
       <div className={cls.section}>
         <div className={cls.search}>
-          <Search value={searchParam.get('q') || ''} handleSearch={ handleSearch } />
+          <Search
+            value={searchParam.get("q") || ""}
+            handleSearch={handleSearch}
+          />
         </div>
-        {isLoading && <Loader/>}
-        <RecipesList recipes={data?.recipes} />
-        <div className={cls.pagination}>
-          <Pagination page={currentPage} totalPages={getTotalPages(data?.total || 0)} onPageChange={handlePageChange} />
-        </div>
+        {isLoading || isFetching ? (
+          <Loader />
+        ) : (
+          <>
+            <RecipesList recipes={data?.recipes} />
+            <div className={cls.pagination}>
+              <Pagination
+                page={currentPage}
+                totalPages={getTotalPages(data?.total || 0)}
+                onPageChange={handlePageChange}
+              />
+            </div>
+          </>
+        )}
       </div>
     </div>
   );
