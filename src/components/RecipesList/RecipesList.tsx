@@ -10,7 +10,9 @@ export default function RecipesList({ recipes }: RecipesListProps) {
   return (
     <ul className={cls.list}>
       {recipes?.map((recipe) => (
-        <RecipeCard recipe={recipe} />
+        <li key={recipe.id}>
+          <RecipeCard recipe={recipe} />
+        </li>
       ))}
     </ul>
   );

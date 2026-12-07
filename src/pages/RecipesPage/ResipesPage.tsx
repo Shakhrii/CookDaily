@@ -1,7 +1,6 @@
 import { RecipesList } from "@/components/RecipesList";
 import cls from "./RecipesPage.module.css";
 import { Pagination } from "@/components/Pagination";
-import { useEffect, useState } from "react";
 import { useGetRecipesQuery } from "@/api/recipesApi";
 import { Loader } from "@/components/Loader";
 import { getOffset, getTotalPages, LIMIT } from "@/utils/pagination";
@@ -11,18 +10,14 @@ import { ListEmpty } from "@/components/ListEmpty";
 
 export default function RecipesPage() {
   const [searchParam, setSearchParams] = useSearchParams();
-  const [currentPage, setCurrentPage] = useState(
-    Number(searchParam.get("page")) || 1,
-  );
 
-  const { data, isLoading, isFetching, isError } = useGetRecipesQuery({
+  const { data, isLoading, isFetching } = useGetRecipesQuery({
     limit: LIMIT,
-    skip: getOffset(currentPage),
-    q: searchParam.get("q") || "",
+    skip: getOffset(Number(searchParam.get('page')) || 1),
+    q: searchParam.get('q') || '',
   });
 
   const handlePageChange = (page: number) => {
-    setCurrentPage(page);
     setSearchParams((prev) => {
       const next = new URLSearchParams(prev);
       next.set("page", String(page));
@@ -49,7 +44,8 @@ export default function RecipesPage() {
       <div className={cls.section}>
         <div className={cls.search}>
           <Search
-            value={searchParam.get("q") || ""}
+            key={searchParam.get('q')}
+            value={searchParam.get('q') || ''}
             handleSearch={handleSearch}
           />
         </div>
@@ -63,7 +59,7 @@ export default function RecipesPage() {
         {data?.recipes.length != 0 && (
           <div className={cls.pagination}>
             <Pagination
-              page={currentPage}
+              page={Number(searchParam.get('page')) || 1}
               totalPages={getTotalPages(data?.total || 0)}
               onPageChange={handlePageChange}
             />

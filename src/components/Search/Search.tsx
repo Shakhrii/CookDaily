@@ -23,7 +23,7 @@ export default function Search({ value, handleSearch }: SearchProps) {
         className={cls.inputSearch}
         onChange={(e) => setText(e.target.value)}
       />
-      { text && <button className={cls.btnClear} onClick={() => {
+      { text && <button type="button" className={cls.btnClear} onClick={() => {
         setText('');
       }} /> }
       <button className={cls.btnSearch} />

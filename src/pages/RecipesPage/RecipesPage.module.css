@@ -7,7 +7,7 @@
 .section {
   width: 100%;
   max-width: 1440px;
-  min-height: 90vh; 
+  min-height: 100vh; 
   display: flex;
   flex-direction: column;
   border-radius: 30px;
