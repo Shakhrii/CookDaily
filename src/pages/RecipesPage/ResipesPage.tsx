@@ -7,6 +7,7 @@ import { getOffset, getTotalPages, LIMIT } from "@/utils/pagination";
 import { useSearchParams } from "react-router";
 import { Search } from "@/components/Search";
 import { ListEmpty } from "@/components/ListEmpty";
+import { Title } from "@/components/Title";
 
 export default function RecipesPage() {
   const [searchParam, setSearchParams] = useSearchParams();
@@ -42,7 +43,8 @@ export default function RecipesPage() {
   return (
     <div className={cls.wrapper}>
       <div className={cls.section}>
-        <div className={cls.search}>
+        <div className={cls.titleWrapper}>
+          <Title title="Рецепты" count={data?.total || 0} />
           <Search
             key={searchParam.get('q')}
             value={searchParam.get('q') || ''}

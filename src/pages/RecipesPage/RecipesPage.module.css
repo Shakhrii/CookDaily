@@ -21,6 +21,8 @@
   align-self: end;
 }
 
-.search {
-  align-self: flex-end;
+.titleWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }

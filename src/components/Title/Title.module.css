@@ -1,0 +1,17 @@
+.titleWrapper {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.title {
+  font-size: 40px;
+  font-weight: 800;
+}
+
+.count {
+  font-size: 20px;
+  color: var(--color-text-grey);
+  margin-bottom: 5px;
+}
