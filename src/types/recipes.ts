@@ -20,6 +20,7 @@ export type RecipesParams = {
   limit: number;
   skip: number;
   q?: string;
+  filter?: string;
 }
 
 export type RecipesResponse = {

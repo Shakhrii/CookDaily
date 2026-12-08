@@ -1,12 +1,12 @@
+import { TOTAL_SLOTS_PAGINATION } from "./constants";
+
 export type PageItem = number | 'ellipsis-left' | 'ellipsis-right';
 
 const range = (from: number, to: number) =>
   Array.from({ length: to - from + 1 }, (_, i) => from + i);
 
 export function getPageItems(page: number, totalPages: number): PageItem[] {
-  const totalSlots =  7;
-
-  if (totalPages <= totalSlots) return range(1, totalPages);
+  if (totalPages <= TOTAL_SLOTS_PAGINATION) return range(1, totalPages);
 
   const left = Math.max(page - 1, 1);
   const right = Math.min(page + 1, totalPages);
