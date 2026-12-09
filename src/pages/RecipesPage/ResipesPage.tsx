@@ -70,6 +70,15 @@ export default function RecipesPage() {
       <div className={cls.section}>
         <div className={cls.titleWrapper}>
           <Title title="Рецепты" count={data?.total || 0} />
+          {data?.recipes.length != 0 && (
+          <div className={cls.pagination}>
+            <Pagination
+              page={Number(searchParam.get("page")) || 1}
+              totalPages={getTotalPages(data?.total || 0)}
+              onPageChange={handlePageChange}
+            />
+          </div>
+        )}
           <div className={cls.settingsWrapper}>
             <Search
               key={searchParam.get("q")}
@@ -88,15 +97,6 @@ export default function RecipesPage() {
             value={searchParam.get("q") || ""}
             handleClear={() => handleSearch("")}
           />
-        )}
-        {data?.recipes.length != 0 && (
-          <div className={cls.pagination}>
-            <Pagination
-              page={Number(searchParam.get("page")) || 1}
-              totalPages={getTotalPages(data?.total || 0)}
-              onPageChange={handlePageChange}
-            />
-          </div>
         )}
       </div>
     </div>
