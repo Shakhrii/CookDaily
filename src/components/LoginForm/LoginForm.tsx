@@ -22,8 +22,6 @@ export default function LoginForm() {
   const {
     register,
     handleSubmit,
-    reset,
-    setFocus,
     formState: { isDirty, isSubmitting, errors },
   } = useForm<FormSchema>({ resolver: zodResolver(FormSchema) });
 

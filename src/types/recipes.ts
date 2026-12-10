@@ -29,3 +29,7 @@ export type RecipesResponse = {
   skip: number;
   limit: number;
 }
+
+export type RecipeParams = {
+  id: number;
+}

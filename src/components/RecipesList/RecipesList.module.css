@@ -4,3 +4,13 @@
   gap: 16px;
   border: none;
 }
+
+.list li {
+  cursor: pointer;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.list li:hover {
+  box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.12);
+}
